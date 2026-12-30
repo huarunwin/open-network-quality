@@ -199,7 +199,7 @@
 
 - **投稿前**在本机按白名单构造 JSON，检查字段和敏感信息，预览完整正文及目标仓库。提示用户「GitHub 账号、发帖时间和下列内容将公开，任何人都可以复制」。用户确认后才将数据交给 GitHub。客户端不内置共享 Token。
 - **标题**采用 `[Measurement] airport | 2026-12-30`，日期取本份正文首轮 `measurements[0].time` 的 UTC 日期。正文只包含上例那样的一个 Markdown 围栏代码块，首行是三个反引号紧接小写 `json`，末行是三个反引号，中间为 UTF-8 JSON 对象。账号信息由 GitHub 提供。
-- **提交接口**为 `POST https://api.github.com/repos/freephilx/open-network-quality/issues`。客户端使用用户本人的授权，发送含 `title` 和 `body` 两个字符串的 JSON。收到 201 后以返回的 `number` 和 `html_url` 确认发帖。响应不明时先核对，避免重复投稿。
+- **提交接口**为 `POST https://api.github.com/repos/huarunwin/open-network-quality/issues`。客户端使用用户本人的授权，发送含 `title` 和 `body` 两个字符串的 JSON。收到 201 后以返回的 `number` 和 `html_url` 确认发帖。响应不明时先核对，避免重复投稿。
 - **接收端**从指定仓库的 Issue 读取正文，排除 PR。拒绝额外文本、多代码块、重复 JSON 键、未知版本或字段、非法时间和状态与延迟不匹配的数据。Schema 校验之外还要核对真实日期、轮次顺序、标题、域名和节点名称白名单。Schema 不能证明名称安全。接收方不根据投稿发出网络请求。GitHub 发帖成功与协议校验通过是两个状态。
 
 **禁止提交**订阅原文及其哈希、个人凭据、Cookie、未经筛选的原名、节点地址、本机节点标识、选择偏好、分享状态、VPS 地址、用户 IP、设备标识、Wi-Fi 名称、精确位置、原始配置与错误日志。接收校验发生在公开后，不能代替本地检查。

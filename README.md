@@ -22,7 +22,7 @@
 1. **选择与预览**。用户在本机选时间和节点，逐条检查将公开的名称、订阅来源域名和网络信息。记住选择不会自动投稿。
 2. **公开贡献**。计划由客户端在用户授权并确认后，以本人账号直接创建 GitHub Issue。GitHub 账号、发布时间和正文公开可关联。不要上传订阅链接、密钥或节点地址。
 3. **保存来源**。项目方定期审核，一份通过审核的 Issue 对应一个独立 JSON 文件。按创建时间的 UTC 日期分目录。审核细则尚未确定。
-4. **下载与复算**。计划使用 GitHub 托管的 Actions 从固定提交构建 SQLite，通过 [Releases](https://github.com/freephilx/open-network-quality/releases) 发布完整快照、清单与校验值。读者可以选择某个版本离线查询和复核。
+4. **下载与复算**。计划使用 GitHub 托管的 Actions 从固定提交构建 SQLite，通过 [Releases](https://github.com/huarunwin/open-network-quality/releases) 发布完整快照、清单与校验值。读者可以选择某个版本离线查询和复核。
 
 ## 阅读指南
 
