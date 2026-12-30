@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "issue_number": 1024,
+    "github_user_id": 12345678,
+    "created_at": "2027-01-01T00:00:00Z",
+    "accepted_at": "2027-01-01T03:00:00Z"
+  },
+  "data": {
+    "version": "1.0",
+    "type": "airport",
+    "client": {
+      "name": "huarunwin",
+      "version": "1.0.0",
+      "platform": "android",
+      "core": "concord"
+    },
+    "subscription": {
+      "source": "remote",
+      "domain": "sub.example.com",
+      "profile_domain": "www.example.com"
+    },
+    "measurements": [
+      {
+        "time": "2026-12-30T02:00:00Z",
+        "network": {
+          "country": "CN",
+          "province": "北京",
+          "isp": "联通",
+          "access": "fixed"
+        },
+        "method": "https",
+        "target": "cloudflare-204",
+        "timeout_ms": 5000,
+        "unified_delay": true,
+        "trigger": "manual",
+        "nodes": [
+          {
+            "node_name": "香港 01 | IPLC | 1x",
+            "protocol": "vless",
+            "delay_ms": 38,
+            "status": "success"
+          },
+          {
+            "node_name": "脱敏节点",
+            "protocol": "trojan",
+            "delay_ms": 52,
+            "status": "success"
+          },
+          {
+            "node_name": "脱敏节点",
+            "protocol": "ss",
+            "delay_ms": null,
+            "status": "timeout"
+          }
+        ]
+      },
+      {
+        "time": "2026-12-30T12:00:00Z",
+        "network": {
+          "country": "CN",
+          "province": "北京",
+          "isp": "移动",
+          "access": "cellular"
+        },
+        "method": "https",
+        "target": "cloudflare-204",
+        "timeout_ms": 5000,
+        "unified_delay": true,
+        "trigger": "manual",
+        "nodes": [
+          {
+            "node_name": "脱敏节点",
+            "protocol": "ss",
+            "delay_ms": 96,
+            "status": "success"
+          },
+          {
+            "node_name": "香港 01 | IPLC | 1x",
+            "protocol": "vless",
+            "delay_ms": 56,
+            "status": "success"
+          },
+          {
+            "node_name": "脱敏节点",
+            "protocol": "trojan",
+            "delay_ms": null,
+            "status": "failed"
+          }
+        ]
+      }
+    ]
+  }
+}

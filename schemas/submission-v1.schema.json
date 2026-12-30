@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ONQ 机场测速投稿 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "type", "client", "subscription", "measurements"],
+  "properties": {
+    "version": { "const": "1.0" },
+    "type": { "const": "airport" },
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "platform", "core"],
+      "properties": {
+        "name": { "$ref": "#/definitions/text" },
+        "version": { "$ref": "#/definitions/text" },
+        "platform": { "$ref": "#/definitions/text" },
+        "core": { "$ref": "#/definitions/text" },
+        "core_version": { "$ref": "#/definitions/text" }
+      }
+    },
+    "subscription": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "domain"],
+      "properties": {
+        "source": { "enum": ["remote", "local", "manual", "converter", "unknown"] },
+        "domain": { "$ref": "#/definitions/domain" },
+        "profile_domain": { "$ref": "#/definitions/domain" }
+      },
+      "if": { "properties": { "source": { "enum": ["local", "manual", "unknown"] } } },
+      "then": {
+        "properties": {
+          "domain": { "type": "null" },
+          "profile_domain": { "type": "null" }
+        }
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/measurement" }
+    }
+  },
+  "definitions": {
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time", "network", "method", "target", "timeout_ms", "trigger", "nodes"],
+      "properties": {
+        "time": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "network": { "$ref": "#/definitions/network" },
+        "method": { "enum": ["http", "https", "tcp", "icmp"] },
+        "target": { "enum": ["cloudflare-204", "google-204", "custom"] },
+        "timeout_ms": { "type": "integer", "minimum": 1 },
+        "unified_delay": { "type": "boolean" },
+        "trigger": { "enum": ["manual", "health_check"] },
+        "nodes": { "$ref": "#/definitions/nodes" }
+      },
+      "if": { "properties": { "method": { "const": "https" } } },
+      "else": { "properties": { "target": { "const": "custom" } } }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["country", "isp", "access"],
+      "properties": {
+        "country": { "$ref": "#/definitions/code" },
+        "province": { "$ref": "#/definitions/text" },
+        "city": { "$ref": "#/definitions/text" },
+        "isp": { "$ref": "#/definitions/text" },
+        "access": { "enum": ["fixed", "cellular", "datacenter", "unknown"] }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["node_name", "delay_ms", "status"],
+        "properties": {
+          "node_name": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "仅允许本机白名单校验后的公开名称或固定值「脱敏节点」。Schema 不执行词典识别。"
+          },
+          "protocol": { "$ref": "#/definitions/text" },
+          "delay_ms": { "type": ["integer", "null"], "minimum": 1 },
+          "status": { "enum": ["success", "timeout", "failed", "error"] }
+        },
+        "if": { "properties": { "status": { "const": "success" } } },
+        "then": { "properties": { "delay_ms": { "type": "integer" } } },
+        "else": { "properties": { "delay_ms": { "type": "null" } } }
+      }
+    },
+    "text": { "type": "string", "pattern": "\\S" },
+    "code": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "domain": {
+      "type": ["string", "null"],
+      "format": "hostname",
+      "pattern": "^[a-z0-9.-]+\\.[a-z][a-z0-9-]*$"
+    }
+  }
+}

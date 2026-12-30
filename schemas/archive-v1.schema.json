@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ONQ accepted measurement archive v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["metadata", "data"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issue_number", "github_user_id", "created_at", "accepted_at"],
+      "properties": {
+        "issue_number": { "type": "integer", "minimum": 1 },
+        "github_user_id": { "type": "integer", "minimum": 1 },
+        "created_at": { "$ref": "#/definitions/utc" },
+        "accepted_at": { "$ref": "#/definitions/utc" }
+      }
+    },
+    "data": { "$ref": "submission-v1.schema.json" }
+  },
+  "definitions": {
+    "utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}
