@@ -1,19 +1,41 @@
 # Open Network Quality · ONQ
 
-[中文](README.md) · [Submission example](examples/airport.json) · [Archive example](examples/archive.json)
+[中文](README.md) · [Submission protocol](docs/submission.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
 
-ONQ is a proposed community dataset for comparing proxy subscription and VPS network performance across regions, access networks and time periods. Each published observation should be traceable to its measurement conditions and reproducible in an offline query.
+ONQ aims to help people compare network performance across regions, providers and times of day through voluntary contributions from proxy subscription and VPS users. Our goal is for anyone to inspect the conditions behind each measurement, check the samples and recalculate published statistics locally.
 
-**Design preview only.** The repository includes a draft proxy subscription format, JSON Schemas and synthetic examples. Please do not submit real measurements. Client integration, review automation, database builds and scheduled releases are pending. A separate VPS format is planned.
+> **Design preview only. Please do not submit real measurements.** This repository contains a draft 1.0 protocol for proxy subscriptions, two JSON Schemas and synthetic examples. The VPS format is still open. Client submissions and SQLite releases are not yet available.
 
-## Follow a measurement
+## What can one submission tell us?
 
-1. A participant selects local test rounds and nodes, reviews the exact public payload and confirms each submission. The proposed client posts directly to GitHub Issues under the participant’s account.
-2. An accepted issue becomes one JSON file. Its `data` object is the submission. The archive adds `metadata` from GitHub and the acceptance record.
-3. A scheduled build will import accepted JSON at a pinned commit into a fresh SQLite database. Versioned releases will include a compressed snapshot, a manifest and checksums.
+The [sample submission](examples/airport.json) contains two test rounds for one subscription. Each round covers three nodes. Times are local to Beijing (UTC+8).
 
-The sample contains six observations in two rounds on different networks. Four succeeded, one timed out and one failed. Identical redacted names do not identify the same node across rounds. The measurements describe a voluntary sample. They cannot establish regional uptime or prove provider identity.
+| Time | Access network | Successful request latencies | Unsuccessful requests |
+| --- | --- | --- | --- |
+| 10:00 | China Unicom fixed broadband in Beijing | 38 ms, 52 ms | 1 timeout |
+| 20:00 | China Mobile cellular service in Beijing | 56 ms, 96 ms | 1 connection failure |
 
-**Publication is identifiable.** GitHub accounts, timestamps and contributions can be linked. Never post credentials, subscription URLs, node endpoints, personal labels or raw logs. Review [privacy boundaries](PRIVACY.md) and [contribution guidance](CONTRIBUTING.md) before participating. Code and dataset licenses are pending.
+Both successful requests took longer in the second round. The access network and time of day changed together, so these observations alone cannot tell us which factor explains the difference.
 
-Detailed design documents in Chinese cover the [submission protocol](docs/submission.md) and [storage and release process](docs/storage.md).
+- **Two nodes can share a label.** Each round includes two entries labeled “脱敏节点” (redacted node). Keep both results. Neither the label nor the position in the list reliably identifies a node across rounds.
+- **One person can share multiple results.** All six observations come from one submission. Participants choose which tests to share, so the sample success rate cannot establish service uptime.
+
+## How participation would work
+
+Participants would select test rounds and nodes locally, then preview the names, subscription domains and network details to be published. The client would create a public GitHub issue under the participant’s account only after confirmation. Submissions would go directly to GitHub without passing through HuarunWin servers. Saving preferences or authorizing GitHub would never submit data automatically.
+
+**A public issue links your GitHub account to the posting time and contents.** Archive filenames and metadata would also include your numeric GitHub ID. Redacting node names does not make a submission anonymous. Never post subscription URLs, credentials, node addresses or personal labels. See the [privacy guide](PRIVACY.md).
+
+## From an issue to a dataset
+
+Maintainers plan to review submissions periodically and archive each accepted issue as one JSON file. Compare the [archive](examples/archive.json) with the [submission](examples/airport.json). The `data` field preserves the measurements. The `metadata` field adds the issue number, numeric author ID, creation time and acceptance time.
+
+We plan to use GitHub Actions to build SQLite snapshots from specific Git commits and publish compressed databases, manifests and checksums in [GitHub Releases](https://github.com/huarunwin/open-network-quality/releases). Readers could query a snapshot offline and use its manifest to find the exact source revision.
+
+## What you can do now
+
+- Follow the [contribution guide](CONTRIBUTING.md) to validate the examples and reproduce the median latency of the four successful requests (54 ms).
+- Compare the [submission protocol](docs/submission.md) with the [submission schema](schemas/submission-v1.schema.json) and [archive schema](schemas/archive-v1.schema.json).
+- Review the [storage and release design](docs/storage.md) and suggest improvements.
+
+The detailed guides are in Chinese. Review procedures, code and data licenses, and contribution terms are still under discussion. Please use synthetic examples.
