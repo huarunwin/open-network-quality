@@ -1,8 +1,12 @@
 # Open Network Quality · ONQ
 
-**开放网络质量共建计划** · [English](README.en.md) · [投稿协议](docs/submission.md) · [隐私说明](PRIVACY.md) · [贡献指南](CONTRIBUTING.md)
+**自愿分享 · 本地脱敏 · 直投 GitHub · 开源透明 · 任何人可查看下载**
 
-ONQ 希望用户自愿分享机场和 VPS 的网络测量结果，帮助大家了解不同地区、运营商和时段的网络表现。客户端将在分享前完成本地脱敏。数据发布后，任何人都能下载样本、查看测量条件并在本地复算统计结果。
+[English](README.en.md) · [投稿协议](docs/submission.md) · [隐私说明](PRIVACY.md) · [贡献指南](CONTRIBUTING.md)
+
+ONQ 是一项开放网络质量共建计划，希望用户自愿分享机场和 VPS 的网络测量结果，帮助大家了解不同地区、运营商和时段的网络表现。
+
+客户端将在分享前完成本地脱敏并由你确认，数据不经过中转服务器；发布后，任何人都能下载样本、查看测量条件并在本地复算统计结果。
 
 > **目前只提供设计草案和[模拟数据](examples/airport.json)，请勿提交真实测速记录。** 客户端分享和 SQLite 数据集发布功能尚未上线。
 

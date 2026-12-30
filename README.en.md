@@ -1,8 +1,12 @@
 # Open Network Quality · ONQ
 
+**Voluntary sharing · Local redaction · Direct to GitHub · Open & transparent · Anyone can view and download**
+
 [中文](README.md) · [Submission protocol](docs/submission.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
 
-ONQ invites people to voluntarily share network measurements from proxy subscriptions and VPS services to help others understand how performance varies by region, provider and time of day. The client will redact sensitive information on your device before sharing. Once the dataset is published, anyone will be able to download samples, inspect test conditions and recalculate the statistics locally.
+ONQ is an open network quality initiative that invites people to voluntarily share network measurements from proxy subscriptions and VPS services to help others understand how performance varies by region, provider and time of day.
+
+The client will redact sensitive information on your device and ask for confirmation before submission, without passing through any relay server. Once the dataset is published, anyone will be able to download samples, inspect test conditions and recalculate the statistics locally.
 
 > **Design preview and [synthetic data](examples/airport.json) only. Please do not submit real measurements.** Client submissions and SQLite releases are not yet available.
 
